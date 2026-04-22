@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conteúdo Exclusivo +18</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dark: #8a6a1f;
+    --red: #c0392b;
+    --red-dark: #7b241c;
+    --black: #050505;
+    --dark: #0d0d0d;
+    --dark2: #1a1a1a;
+    --dark3: #222;
+    --white: #f5f0e8;
+    --white-dim: #ccc5b5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.35;
+  }
+
+  /* ─── AGE GATE ─── */
+  #age-gate {
+    position: fixed; inset: 0; z-index: 10000;
+    background: var(--black);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 24px; padding: 24px; text-align: center;
+  }
+  #age-gate .ag-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 6vw, 52px);
+    color: var(--gold);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+  }
+  #age-gate p {
+    font-size: 13px; color: var(--white-dim); max-width: 380px;
+    line-height: 1.7; letter-spacing: 1px;
+  }
+  #age-gate .ag-warn {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 3vw, 22px);
+    color: var(--white); letter-spacing: 2px;
+  }
+  .ag-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+  .ag-btns button {
+    padding: 14px 40px; font-family: 'Montserrat', sans-serif;
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    border: none; cursor: pointer; transition: all .3s;
+  }
+  .ag-yes { background: var(--gold); color: var(--black); font-weight: 700; }
+  .ag-yes:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .ag-no { background: transparent; border: 1px solid #444; color: #666; }
+  .ag-no:hover { border-color: #666; }
+
+  /* ─── HEADER / NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 18px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(5,5,5,.95) 0%, transparent 100%);
+    backdrop-filter: blur(4px);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; color: var(--gold); letter-spacing: 6px;
+    text-transform: uppercase;
+  }
+  .nav-badge {
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    padding: 6px 14px; border: 1px solid var(--gold);
+    color: var(--gold);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    padding: 120px 24px 80px;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 70% at 70% 50%, rgba(192,57,43,.12) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 30% 60%, rgba(201,168,76,.08) 0%, transparent 60%),
+      linear-gradient(135deg, #050505 0%, #100505 50%, #0a0805 100%);
+  }
+
+  /* Decorative lines */
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,.06) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center; max-width: 1200px; width: 100%;
+  }
+
+  .hero-text { }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block;
+    width: 30px; height: 1px; background: var(--gold);
+  }
+  h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 68px);
+    font-weight: 300; line-height: 1.1;
+    color: var(--white); margin-bottom: 20px;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  h1 strong { font-weight: 700; }
+
+  .hero-sub {
+    font-size: 14px; line-height: 1.8;
+    color: var(--white-dim); margin-bottom: 36px;
+    max-width: 480px; letter-spacing: .5px;
+  }
+
+  .urgency-bar {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(192,57,43,.15);
+    border: 1px solid rgba(192,57,43,.4);
+    padding: 12px 20px; margin-bottom: 28px;
+    font-size: 12px; letter-spacing: 1px;
+  }
+  .urgency-bar .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--red); animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(.8); }
+  }
+  .urgency-bar span { color: var(--white-dim); }
+  .urgency-bar strong { color: var(--red); }
+
+  .cta-primary {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    color: var(--black); padding: 18px 48px;
+    font-size: 12px; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; border: none; cursor: pointer;
+    text-decoration: none; transition: all .3s;
+    position: relative; overflow: hidden;
+  }
+  .cta-primary::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(255,255,255,.1);
+    transform: translateX(-100%) skewX(-20deg);
+    transition: transform .5s;
+  }
+  .cta-primary:hover::before { transform: translateX(200%) skewX(-20deg); }
+  .cta-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 60px rgba(201,168,76,.4); }
+
+  .cta-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--white-dim); font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; cursor: pointer; margin-top: 16px;
+    background: none; border: none; text-decoration: none;
+    transition: color .3s;
+  }
+  .cta-secondary:hover { color: var(--gold); }
+  .cta-secondary::after { content: '→'; }
+
+  .hero-visual {
+    position: relative; display: flex; justify-content: center;
+  }
+
+  /* Simulated blurred/locked image */
+  .img-card {
+    position: relative; width: 100%; max-width: 400px;
+    aspect-ratio: 3/4;
+    overflow: hidden;
+  }
+
+  .img-inner {
+    width: 100%; height: 100%;
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 40%, rgba(201,168,76,.25) 0%, transparent 50%),
+      radial-gradient(ellipse 80% 60% at 30% 80%, rgba(192,57,43,.2) 0%, transparent 60%),
+      linear-gradient(160deg, #1a0a0a 0%, #0d0505 40%, #1a0f00 70%, #0d0d0d 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+  }
+
+  /* Silhouette shape suggestion */
+  .silhouette {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 35% 25% at 50% 20%, rgba(201,168,76,.35) 0%, transparent 100%),
+      radial-gradient(ellipse 45% 55% at 48% 60%, rgba(180,130,60,.2) 0%, transparent 100%);
+    filter: blur(2px);
+  }
+
+  .lock-overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+    background: linear-gradient(180deg, rgba(5,5,5,.1) 0%, rgba(5,5,5,.7) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  .lock-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .lock-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .lock-sub { font-size: 10px; letter-spacing: 2px; color: var(--white-dim); }
+
+  .img-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    border: 1px solid rgba(201,168,76,.3);
+    pointer-events: none;
+  }
+
+  /* Corner decorations */
+  .corner { position: absolute; width: 20px; height: 20px; z-index: 10; }
+  .corner-tl { top: 12px; left: 12px; border-top: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+  .corner-tr { top: 12px; right: 12px; border-top: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+  .corner-bl { bottom: 12px; left: 12px; border-bottom: 2px solid var(--gold); border-left: 2px solid var(--gold); }
+  .corner-br { bottom: 12px; right: 12px; border-bottom: 2px solid var(--gold); border-right: 2px solid var(--gold); }
+
+  /* floating badges */
+  .badge-float {
+    position: absolute;
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,.4);
+    padding: 10px 16px;
+    font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .badge-float.top { top: -12px; right: 20px; color: var(--gold); }
+  .badge-float.bot { bottom: -12px; left: 20px; color: var(--white-dim); }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    display: flex; align-items: center; gap: 20px;
+    max-width: 800px; margin: 0 auto; padding: 20px 24px;
+  }
+  .divider-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(201,168,76,.4), transparent); }
+  .divider-icon { color: var(--gold); font-size: 18px; }
+
+  /* ─── SECTION BASE ─── */
+  section { padding: 80px 24px; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--gold); }
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 52px);
+    font-weight: 300; line-height: 1.2; margin-bottom: 24px;
+  }
+  h2 em { font-style: italic; color: var(--gold); }
+
+  /* ─── SOCIAL PROOF BAR ─── */
+  .proof-bar {
+    background: var(--dark2);
+    border-top: 1px solid rgba(201,168,76,.2);
+    border-bottom: 1px solid rgba(201,168,76,.2);
+    padding: 20px 24px;
+    overflow: hidden;
+  }
+  .proof-track {
+    display: flex; gap: 60px; align-items: center;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+  .proof-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--white-dim); flex-shrink: 0;
+  }
+  .proof-item span { color: var(--gold); font-weight: 600; }
+
+  /* ─── WHAT YOU GET ─── */
+  .features { background: var(--dark); }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px; margin-top: 48px;
+  }
+  .feature-card {
+    background: var(--dark2); padding: 36px 32px;
+    position: relative; overflow: hidden;
+    transition: transform .3s;
+  }
+  .feature-card:hover { transform: translateY(-4px); }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: opacity .3s;
+  }
+  .feature-card:hover::before { opacity: 1; }
+  .feature-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300; color: rgba(201,168,76,.15);
+    position: absolute; top: 16px; right: 20px; line-height: 1;
+  }
+  .feature-icon { font-size: 28px; margin-bottom: 16px; }
+  .feature-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .feature-desc { font-size: 13px; line-height: 1.7; color: var(--white-dim); }
+
+  /* ─── PREVIEW / TEASER ─── */
+  .preview { background: var(--black); }
+  .preview-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3px; margin-top: 48px; max-width: 700px;
+  }
+  .preview-tile {
+    aspect-ratio: 1;
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .preview-inner {
+    width: 100%; height: 100%;
+    background: var(--dark2);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .4s;
+  }
+  .preview-tile:hover .preview-inner { transform: scale(1.03); }
+  .preview-blur {
+    width: 100%; height: 100%;
+    position: absolute; inset: 0;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    background: rgba(10,5,5,.6);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--gold); transition: opacity .3s;
+    flex-direction: column; gap: 8px;
+  }
+  .preview-blur .icon { font-size: 24px; }
+  .preview-tile:hover .preview-blur { opacity: .85; }
+
+  /* color suggestions for each tile */
+  .tile-1 .preview-inner { background: radial-gradient(ellipse at 40% 30%, rgba(201,168,76,.2) 0%, rgba(10,5,5,1) 70%); }
+  .tile-2 .preview-inner { background: radial-gradient(ellipse at 60% 70%, rgba(192,57,43,.18) 0%, rgba(10,5,5,1) 70%); }
+  .tile-3 .preview-inner { background: radial-gradient(ellipse at 30% 70%, rgba(150,80,40,.18) 0%, rgba(10,5,5,1) 70%); }
+  .tile-4 .preview-inner { background: radial-gradient(ellipse at 70% 30%, rgba(100,60,20,.22) 0%, rgba(10,5,5,1) 70%); }
+
+  .preview-side { padding-left: 48px; }
+  .preview-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+
+  /* ─── COUNTDOWN ─── */
+  .countdown-section {
+    background: linear-gradient(135deg, #0d0505 0%, #100808 100%);
+    border-top: 1px solid rgba(192,57,43,.3);
+    border-bottom: 1px solid rgba(192,57,43,.3);
+  }
+  .countdown-inner {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: 32px;
+  }
+  .countdown-label {
+    font-size: 11px; letter-spacing: 5px; text-transform: uppercase;
+    color: var(--red);
+  }
+  .countdown-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 4vw, 44px); font-weight: 300;
+  }
+  .timer {
+    display: flex; gap: 24px; align-items: center;
+  }
+  .timer-block { text-align: center; }
+  .timer-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 72px); font-weight: 300; line-height: 1;
+    color: var(--gold);
+    background: var(--dark2); padding: 12px 20px;
+    border: 1px solid rgba(201,168,76,.3);
+    min-width: 80px; display: block; text-align: center;
+  }
+  .timer-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--white-dim); margin-top: 8px; }
+  .timer-sep { font-family: 'Cormorant Garamond', serif; font-size: 48px; color: var(--red); line-height: 1; margin-bottom: 20px; }
+
+  .stock-bar { width: 100%; max-width: 400px; }
+  .stock-label { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: 1px; color: var(--white-dim); margin-bottom: 8px; }
+  .stock-label span { color: var(--red); font-weight: 600; }
+  .stock-track { height: 4px; background: rgba(255,255,255,.1); }
+  .stock-fill { height: 100%; width: 23%; background: linear-gradient(90deg, var(--red-dark), var(--red)); animation: fillPulse 2s ease-in-out infinite alternate; }
+  @keyframes fillPulse { from { opacity: .8; } to { opacity: 1; } }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { background: var(--dark); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 48px; }
+  .testi-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,.12);
+    padding: 32px; position: relative;
+    transition: border-color .3s;
+  }
+  .testi-card:hover { border-color: rgba(201,168,76,.35); }
+  .testi-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; color: rgba(201,168,76,.12);
+    position: absolute; top: 10px; left: 20px;
+    line-height: 1;
+  }
+  .testi-stars { color: var(--gold); font-size: 14px; margin-bottom: 16px; letter-spacing: 3px; }
+  .testi-text { font-size: 14px; line-height: 1.8; color: var(--white-dim); margin-bottom: 20px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--red-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--gold-light);
+  }
+  .testi-name { font-size: 12px; font-weight: 600; color: var(--white); letter-spacing: 1px; }
+  .testi-meta { font-size: 10px; color: #555; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ─── PRICING ─── */
+  .pricing-section { background: var(--black); }
+  .pricing-card {
+    max-width: 540px; margin: 48px auto 0;
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,.3);
+    position: relative; overflow: hidden;
+  }
+  .pricing-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  }
+  .pricing-header {
+    padding: 40px 40px 28px; text-align: center;
+    border-bottom: 1px solid rgba(201,168,76,.15);
+  }
+  .pricing-badge {
+    display: inline-block; background: rgba(192,57,43,.2);
+    border: 1px solid rgba(192,57,43,.5);
+    color: var(--red); font-size: 10px; letter-spacing: 3px;
+    text-transform: uppercase; padding: 5px 14px; margin-bottom: 20px;
+  }
+  .price-old { font-size: 18px; color: #444; text-decoration: line-through; margin-bottom: 4px; }
+  .price-current {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; font-weight: 300; color: var(--gold); line-height: 1;
+  }
+  .price-current sup { font-size: 28px; vertical-align: top; margin-top: 12px; }
+  .price-period { font-size: 12px; color: var(--white-dim); letter-spacing: 2px; margin-top: 4px; }
+  .pricing-body { padding: 32px 40px 40px; }
+  .pricing-items { list-style: none; margin-bottom: 32px; }
+  .pricing-items li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 13px; line-height: 1.6; color: var(--white-dim);
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .pricing-items li:last-child { border-bottom: none; }
+  .check { color: var(--gold); font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .cta-block { text-align: center; }
+  .cta-block .cta-primary { width: 100%; justify-content: center; font-size: 13px; padding: 20px; }
+  .cta-trust {
+    font-size: 11px; color: #444; letter-spacing: 1px; margin-top: 16px;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+
+  /* ─── FAQ ─── */
+  .faq { background: var(--dark); }
+  .faq-list { margin-top: 40px; }
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    overflow: hidden;
+  }
+  .faq-q {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 0; cursor: pointer;
+    font-size: 14px; letter-spacing: .5px; color: var(--white);
+    transition: color .3s;
+    list-style: none;
+  }
+  .faq-q:hover { color: var(--gold); }
+  .faq-q::after { content: '+'; color: var(--gold); font-size: 22px; font-weight: 300; }
+  .faq-q.open::after { content: '−'; }
+  .faq-a {
+    font-size: 13px; line-height: 1.8; color: var(--white-dim);
+    max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .4s;
+    padding-bottom: 0;
+  }
+  .faq-a.open { max-height: 200px; padding-bottom: 20px; }
+
+  /* ─── FINAL CTA ─── */
+  .final-cta {
+    background: linear-gradient(135deg, #0a0505 0%, #050505 50%, #0a0805 100%);
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .final-cta::before {
+    content: '';
+    position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse 40% 40% at 50% 50%, rgba(201,168,76,.08) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .final-cta h2 { font-size: clamp(28px, 5vw, 60px); }
+  .final-cta p { max-width: 500px; margin: 0 auto 36px; color: var(--white-dim); font-size: 15px; line-height: 1.7; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #030303;
+    border-top: 1px solid rgba(255,255,255,.05);
+    padding: 32px 24px; text-align: center;
+    font-size: 11px; color: #333; letter-spacing: 1px;
+    line-height: 2;
+  }
+  footer a { color: #444; text-decoration: none; transition: color .3s; }
+  footer a:hover { color: var(--gold); }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity .7s ease, transform .7s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .hero-content { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { order: -1; }
+    .img-card { max-width: 320px; }
+    .preview-layout { grid-template-columns: 1fr; }
+    .preview-side { padding-left: 0; margin-top: 32px; }
+    .preview-grid { max-width: 100%; }
+    .timer { gap: 12px; }
+    .timer-sep { font-size: 32px; }
+    .pricing-header, .pricing-body { padding: 28px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- AGE GATE -->
+<div id="age-gate">
+  <div class="ag-logo">★ Exclusivo ★</div>
+  <div class="ag-warn">Conteúdo Para Adultos +18</div>
+  <p>Este site contém material de natureza adulta destinado exclusivamente a maiores de 18 anos. Ao continuar, você declara ser maior de idade e aceita os termos de uso.</p>
+  <div class="ag-btns">
+    <button class="ag-yes" onclick="enterSite()">Sim, tenho 18+ anos</button>
+    <button class="ag-no" onclick="window.location='https://google.com'">Sair</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">★ Exclusivo</div>
+  <div class="nav-badge">Acesso VIP</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-text fade-up">
+      <div class="hero-eyebrow">Conteúdo Premium +18</div>
+      <h1>O que ela <em>nunca</em> mostraria<br><strong>para qualquer um</strong></h1>
+      <p class="hero-sub">Conteúdo exclusivo, íntimo e ousado que você não encontra em nenhum outro lugar. Acesso ilimitado, privacidade garantida, disponível agora por tempo limitado.</p>
+
+      <div class="urgency-bar">
+        <div class="dot"></div>
+        <span>Apenas <strong>7 vagas restantes</strong> com esse preço especial de lançamento</span>
+      </div>
+
+      <a href="#checkout" class="cta-primary">🔓 Acessar Agora</a><br>
+      <a href="#preview" class="cta-secondary">Ver prévia gratuita</a>
+    </div>
+
+    <div class="hero-visual fade-up">
+      <div class="img-card">
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+        <div class="img-inner">
+          <div class="silhouette"></div>
+        </div>
+        <div class="lock-overlay">
+          <div class="lock-icon">🔒</div>
+          <div class="lock-text">Conteúdo Bloqueado</div>
+          <div class="lock-sub">Desbloqueie agora por apenas R$29,90</div>
+        </div>
+        <div class="badge-float top">✦ Exclusivo VIP</div>
+        <div class="badge-float bot">Mais de 2.400 acessos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF BAR -->
+<div class="proof-bar">
+  <div class="proof-track" id="proofTrack">
+    <div class="proof-item">🔥 <span>+2.400</span> membros ativos</div>
+    <div class="proof-item">⭐ <span>4.9/5</span> avaliação média</div>
+    <div class="proof-item">📸 <span>+500</span> fotos exclusivas</div>
+    <div class="proof-item">🎬 <span>+80</span> vídeos privados</div>
+    <div class="proof-item">💳 <span>100%</span> pagamento seguro</div>
+    <div class="proof-item">🔒 <span>Total</span> privacidade garantida</div>
+    <div class="proof-item">🔥 <span>+2.400</span> membros ativos</div>
+    <div class="proof-item">⭐ <span>4.9/5</span> avaliação média</div>
+    <div class="proof-item">📸 <span>+500</span> fotos exclusivas</div>
+    <div class="proof-item">🎬 <span>+80</span> vídeos privados</div>
+    <div class="proof-item">💳 <span>100%</span> pagamento seguro</div>
+    <div class="proof-item">🔒 <span>Total</span> privacidade garantida</div>
+  </div>
+</div>
+
+<!-- WHAT YOU GET -->
+<section class="features">
+  <div class="container fade-up">
+    <div class="section-label">O que está incluído</div>
+    <h2>Tudo que você vai <em>encontrar</em><br>dentro do acesso exclusivo</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <div class="feature-icon">📸</div>
+        <div class="feature-title">Fotos Exclusivas</div>
+        <div class="feature-desc">Mais de 500 fotos sensuais e provocantes produzidas com qualidade profissional. Conteúdo que você nunca verá em redes sociais.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <div class="feature-icon">🎬</div>
+        <div class="feature-title">Vídeos Privados</div>
+        <div class="feature-desc">Mais de 80 vídeos exclusivos em alta definição. Momentos íntimos e especiais gravados especialmente para os membros VIP.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <div class="feature-icon">💬</div>
+        <div class="feature-title">Chat Direto</div>
+        <div class="feature-desc">Acesso ao chat privado. Troque mensagens, faça pedidos especiais e viva uma experiência completamente personalizada.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">04</div>
+        <div class="feature-icon">🔄</div>
+        <div class="feature-title">Novidades Semanais</div>
+        <div class="feature-desc">Novos conteúdos toda semana. Ensaios temáticos, séries exclusivas e surpresas especiais só para membros ativos.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">05</div>
+        <div class="feature-icon">🏆</div>
+        <div class="feature-title">Conteúdo Especial</div>
+        <div class="feature-desc">Séries especiais de conteúdo premium, ensaios temáticos e coleções completas disponíveis apenas neste plano exclusivo.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">06</div>
+        <div class="feature-icon">🛡️</div>
+        <div class="feature-title">100% Privado</div>
+        <div class="feature-desc">Sua identidade e dados completamente protegidos. Pagamento discreto, sem aparecer no extrato. Acesso seguro e anônimo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PREVIEW TEASER -->
+<section class="preview" id="preview">
+  <div class="container fade-up">
+    <div class="preview-layout">
+      <div>
+        <div class="section-label">Prévia exclusiva</div>
+        <h2>Uma <em>pequena</em> amostra do que<br>espera por você</h2>
+        <p style="font-size:14px;line-height:1.8;color:var(--white-dim);margin-bottom:32px;">Esses são apenas alguns fragmentos do conteúdo que você terá acesso imediato. O restante está desbloqueado assim que você finaliza sua assinatura.</p>
+        <a href="#checkout" class="cta-primary">Ver Conteúdo Completo →</a>
+      </div>
+      <div>
+        <div class="preview-grid">
+          <div class="preview-tile tile-1">
+            <div class="preview-inner"></div>
+            <div class="preview-blur"><div class="icon">🔒</div>Desbloqueie</div>
+          </div>
+          <div class="preview-tile tile-2">
+            <div class="preview-inner"></div>
+            <div class="preview-blur"><div class="icon">🔒</div>Desbloqueie</div>
+          </div>
+          <div class="preview-tile tile-3">
+            <div class="preview-inner"></div>
+            <div class="preview-blur"><div class="icon">🔒</div>Desbloqueie</div>
+          </div>
+          <div class="preview-tile tile-4">
+            <div class="preview-inner"></div>
+            <div class="preview-blur"><div class="icon">🔒</div>Desbloqueie</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section class="countdown-section">
+  <div class="container fade-up">
+    <div class="countdown-inner">
+      <div class="countdown-label">⚠ Oferta por tempo limitado</div>
+      <h2 class="countdown-title">Esse preço expira em:</h2>
+      <div class="timer">
+        <div class="timer-block">
+          <span class="timer-num" id="t-h">02</span>
+          <div class="timer-label">Horas</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-block">
+          <span class="timer-num" id="t-m">47</span>
+          <div class="timer-label">Minutos</div>
+        </div>
+        <div class="timer-sep">:</div>
+        <div class="timer-block">
+          <span class="timer-num" id="t-s">33</span>
+          <div class="timer-label">Segundos</div>
+        </div>
+      </div>
+
+      <div class="stock-bar">
+        <div class="stock-label">
+          <span>Vagas disponíveis</span>
+          <span>Apenas 7 restantes</span>
+        </div>
+        <div class="stock-track"><div class="stock-fill"></div></div>
+      </div>
+
+      <a href="#checkout" class="cta-primary">🔓 Garantir Minha Vaga Agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container fade-up">
+    <div class="section-label">Depoimentos</div>
+    <h2>O que os membros <em>dizem</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Nunca imaginei que valeria tanto. O conteúdo é absurdamente bom, muito melhor do que esperava. Já renovei duas vezes e não me arrependo nada.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div>
+            <div class="testi-name">Rafael M.</div>
+            <div class="testi-meta">Membro há 3 meses · São Paulo</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Fiquei com medo de cair em golpe, mas depois que acessei fiquei arrependido de ter demorado tanto. O material é exclusivo e ela realmente responde no chat.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">G</div>
+          <div>
+            <div class="testi-name">Gustavo H.</div>
+            <div class="testi-meta">Membro há 5 meses · Rio de Janeiro</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Melhor investimento que já fiz nesse tipo de plataforma. O conteúdo é atualizado toda semana e sempre surpreende. Super discreto na cobrança também.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">L</div>
+          <div>
+            <div class="testi-name">Lucas A.</div>
+            <div class="testi-meta">Membro há 2 meses · Curitiba</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING / CHECKOUT -->
+<section class="pricing-section" id="checkout">
+  <div class="container fade-up">
+    <div style="text-align:center;">
+      <div class="section-label" style="justify-content:center;">Acesso imediato</div>
+      <h2>Escolha o seu <em>plano</em></h2>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-header">
+        <div class="pricing-badge">🔥 Promoção de Lançamento — Acaba em breve</div>
+        <div class="price-old">De R$ 79,90/mês</div>
+        <div class="price-current"><sup>R$</sup>29<sup style="font-size:32px;margin-top:8px;">,90</sup></div>
+        <div class="price-period">acesso mensal completo</div>
+      </div>
+      <div class="pricing-body">
+        <ul class="pricing-items">
+          <li><span class="check">✓</span> Acesso imediato a todo o conteúdo exclusivo</li>
+          <li><span class="check">✓</span> +500 fotos e +80 vídeos disponíveis agora</li>
+          <li><span class="check">✓</span> Novidades toda semana sem custo adicional</li>
+          <li><span class="check">✓</span> Chat privado e pedidos personalizados</li>
+          <li><span class="check">✓</span> Pagamento discreto (não aparece no extrato)</li>
+          <li><span class="check">✓</span> Cancele quando quiser, sem burocracia</li>
+          <li><span class="check">✓</span> Suporte prioritário 24/7</li>
+        </ul>
+        <div class="cta-block">
+          <a href="#" class="cta-primary" onclick="handleCheckout(event)">🔓 Acessar Agora — R$29,90</a>
+          <div class="cta-trust">🔒 Pagamento 100% seguro &nbsp;·&nbsp; 🛡️ Dados protegidos &nbsp;·&nbsp; ✅ Acesso imediato</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container fade-up">
+    <div class="section-label">Dúvidas frequentes</div>
+    <h2>Perguntas <em>frequentes</em></h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Aparece algo no meu extrato ou fatura?</div>
+        <div class="faq-a">Não. A cobrança é completamente discreta. Aparece apenas um nome genérico na fatura, sem nenhuma referência ao conteúdo ou serviço real.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Como funciona o acesso após o pagamento?</div>
+        <div class="faq-a">O acesso é imediato. Assim que o pagamento é confirmado (geralmente em menos de 1 minuto via PIX ou cartão), você recebe um e-mail com as instruções de acesso completo.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Posso cancelar quando quiser?</div>
+        <div class="faq-a">Sim, sem nenhuma complicação. Basta acessar sua conta e cancelar com 1 clique. Não há multa nem cobranças extras.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">O conteúdo é realmente exclusivo?</div>
+        <div class="faq-a">100% exclusivo. Nada do que está dentro do acesso pode ser encontrado em redes sociais ou plataformas públicas. É produzido especialmente para os membros assinantes.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Quais formas de pagamento são aceitas?</div>
+        <div class="faq-a">Aceitamos PIX (aprovação instantânea), todos os cartões de crédito e débito, e boleto bancário. O PIX é a forma mais rápida para liberar o acesso imediato.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container fade-up" style="padding: 80px 0;">
+    <div class="section-label" style="justify-content:center;">Última chance</div>
+    <h2>Ainda vai ficar <em>de fora?</em></h2>
+    <p>Mais de 2.400 pessoas já têm acesso a esse conteúdo agora mesmo. O preço de R$29,90 não vai durar muito tempo.</p>
+    <a href="#checkout" class="cta-primary">🔓 Quero Meu Acesso Agora</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 Conteúdo Exclusivo +18 · Todos os direitos reservados</div>
+  <div>
+    <a href="#">Termos de Uso</a> &nbsp;·&nbsp;
+    <a href="#">Política de Privacidade</a> &nbsp;·&nbsp;
+    <a href="#">Suporte</a> &nbsp;·&nbsp;
+    <a href="#">Remover Assinatura</a>
+  </div>
+  <div style="margin-top:12px;font-size:10px;color:#222;">
+    Este site é destinado exclusivamente a maiores de 18 anos. Ao acessar, você confirma ter idade legal em sua jurisdição.
+  </div>
+</footer>
+
+<script>
+  // Age gate
+  function enterSite() {
+    document.getElementById('age-gate').style.opacity = '0';
+    document.getElementById('age-gate').style.transition = 'opacity .6s';
+    setTimeout(() => document.getElementById('age-gate').style.display = 'none', 600);
+  }
+
+  // Countdown timer
+  let total = 2 * 3600 + 47 * 60 + 33;
+  function updateTimer() {
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    document.getElementById('t-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('t-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('t-s').textContent = String(s).padStart(2,'0');
+    if (total > 0) total--;
+  }
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  // FAQ toggle
+  function toggleFaq(el) {
+    const ans = el.nextElementSibling;
+    const isOpen = ans.classList.contains('open');
+    document.querySelectorAll('.faq-a.open').forEach(a => { a.classList.remove('open'); a.previousElementSibling.classList.remove('open'); });
+    if (!isOpen) { ans.classList.add('open'); el.classList.add('open'); }
+  }
+
+  // Scroll animations
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // CTA checkout
+  function handleCheckout(e) {
+    e.preventDefault();
+    alert('🔒 Redirecionando para o checkout seguro...\n\n(Integre aqui com Hotmart, Kiwify, PerfectPay ou sua plataforma de pagamentos)');
+  }
+</script>
+</body>
+</html>
